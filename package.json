@@ -1,0 +1,64 @@
+{
+  "name": "binpayload",
+  "version": "0.1.0",
+  "author": "NOOR AKHTAR",
+  "description": "Universal binary data serialization library for JavaScript",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigmacodelab-debug/binpayload.git"
+  },
+  "homepage": "https://github.com/sigmacodelab-debug/binpayload#readme",
+  "bugs": {
+    "url": "https://github.com/sigmacodelab-debug/binpayload/issues"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "browser": "./src/index.js",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+  "src/",
+  "types/",
+  "docs/",
+  "examples/",
+  "tests/",
+  "benchmarks/",
+  "type-tests/",
+  "tsconfig.types.json",
+  "README.md",
+  "LICENSE"
+],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit -p tsconfig.types.json",
+    "benchmark": "node --expose-gc benchmarks/benchmark.js",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "keywords": [
+    "binary",
+    "serialization",
+    "deserialization",
+    "encoder",
+    "decoder",
+    "javascript",
+    "typescript",
+    "arraybuffer",
+    "typedarray",
+    "data-format"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

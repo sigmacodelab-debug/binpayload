@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BinPayload Browser Example</title>
+</head>
+<body>
+<h1>BinPayload Browser Test</h1>
+<pre id="output">Running...</pre>
+
+<script type="module">
+import {
+  encodeSigmaCode,
+  decodeSigmaCode
+} from "../src/index.js";
+
+const output = document.getElementById("output");
+
+try {
+  const original = {
+    name: "BinPayload",
+    platform: "Browser",
+    active: true,
+    numbers: [10, 20, 30],
+    createdAt: new Date()
+  };
+
+  const payload = encodeSigmaCode(original);
+  const restored = decodeSigmaCode(payload);
+
+  output.textContent = JSON.stringify({
+    original,
+    restored,
+    payloadSize: payload.byteLength,
+    isUint8Array: payload instanceof Uint8Array,
+    success: true
+  }, null, 2);
+} catch (error) {
+  output.textContent = error.stack || error.message;
+}
+</script>
+</body>
+</html>

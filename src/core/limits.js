@@ -1,0 +1,5 @@
+export const LIMITS = Object.freeze({
+  MAX_PAYLOAD_SIZE: 64 * 1024 * 1024,
+  MAX_DEPTH: 128,
+  MAX_CONTAINER_ITEMS: 1000000
+});
